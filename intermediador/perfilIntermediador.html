@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>IFMat - Meu perfil</title>
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS DO PERFIL -->
+
+    <link
+        rel="stylesheet"
+        href="perfilIntermediador.css"
+    >
+
+    <!-- CSS DAS NOTIFICAÇÕES -->
+
+    <link
+        rel="stylesheet"
+        href="../notificacoes/notificacoes.css"
+    >
+
+</head>
+
+<body hidden>
+
+    <!-- ======================================
+         BARRA LATERAL
+    ======================================= -->
+
+    <aside class="sidebar">
+
+        <!-- LOGO -->
+
+        <div class="logo-area">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>IFMat</h2>
+            </div>
+
+        </div>
+
+
+        <!-- MENU -->
+
+        <nav class="menu">
+
+            <a href="intermediador.html" class="menu-item">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>Início</span>
+
+            </a>
+
+
+            <a href="cadastrar-atividade.html" class="menu-item">
+
+                <i class="fa-solid fa-file-circle-plus"></i>
+
+                <span>Cadastrar atividade</span>
+
+            </a>
+
+
+            <a href="respondidosIntermediador.html" class="menu-item">
+
+                <i class="fa-solid fa-check-double"></i>
+
+                <span>Respondidos</span>
+
+            </a>
+
+
+            <a
+                href="perfilIntermediador.html"
+                class="menu-item active"
+            >
+
+                <i class="fa-solid fa-user"></i>
+
+                <span>Meu perfil</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- SAIR -->
+
+        <div class="sidebar-bottom">
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>Sair</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ======================================
+         CONTEÚDO PRINCIPAL
+    ======================================= -->
+
+    <main class="main-content">
+
+        <!-- TOPO -->
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <h1>Meu perfil</h1>
+
+                <p>Visualize e edite suas informações</p>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <!-- DATA -->
+
+                <div class="topbar-date">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span id="currentDate">
+
+                        Carregando data...
+
+                    </span>
+
+                </div>
+
+
+                <!-- NOTIFICAÇÕES -->
+
+                <button
+                    type="button"
+                    id="notificationButton"
+                    class="notification-button"
+                    title="Notificações"
+                    aria-label="Notificações"
+                    aria-expanded="false"
+                    aria-controls="ifmatNotificationsPanel"
+                >
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span
+                        id="notificationDot"
+                        class="notification-dot"
+                        hidden
+                    ></span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==================================
+             PERFIL
+        =================================== -->
+
+        <section class="profile-section">
+
+            <div class="profile-card">
+
+                <!-- CABEÇALHO -->
+
+                <div class="profile-header">
+
+                    <div class="profile-avatar">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+
+                    <div class="profile-header-info">
+
+                        <h2 id="profileName"></h2>
+
+                        <p>Aluno intermediador</p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="edit-button"
+                        id="editButton"
+                    >
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Editar perfil
+
+                    </button>
+
+                </div>
+
+
+                <!-- ==================================
+                     INFORMAÇÕES
+                =================================== -->
+
+                <div class="profile-info">
+
+                    <!-- NOME -->
+
+                    <div class="info-item">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-user"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Nome</span>
+
+                            <strong id="nameInfo"></strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- E-MAIL -->
+
+                    <div class="info-item">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>E-mail institucional</span>
+
+                            <strong id="emailInfo"></strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MATRÍCULA -->
+
+                    <div class="info-item">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-id-card"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Matrícula</span>
+
+                            <strong id="matriculaInfo"></strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CURSO -->
+
+                    <div class="info-item">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Curso</span>
+
+                            <strong id="cursoInfo"></strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TURMA -->
+
+                    <div class="info-item">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-users"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Turma</span>
+
+                            <strong id="turmaInfo"></strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PERFIL -->
+
+                    <div class="info-item">
+
+                        <div class="info-icon">
+
+                            <i class="fa-solid fa-user-shield"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Tipo de usuário</span>
+
+                            <strong id="perfilInfo"></strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================
+                     AUTORIZAÇÃO
+                =================================== -->
+
+                <div class="authorization-card">
+
+                    <div class="authorization-icon">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+
+                    <div class="authorization-info">
+
+                        <h3>Intermediador autorizado</h3>
+
+                        <p>
+
+                            Sua conta possui permissão para responder
+                            às atividades atribuídas a você e
+                            encaminhá-las ao professor.
+
+                        </p>
+
+                    </div>
+
+
+                    <span class="authorization-status">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        Autorizado
+
+                    </span>
+
+                </div>
+
+
+                <!-- MENSAGEM DO SISTEMA -->
+
+                <div
+                    id="mensagemPerfil"
+                    class="mensagem-perfil"
+                    role="status"
+                    hidden
+                ></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================
+         MODAL DE EDIÇÃO
+    ======================================= -->
+
+    <div
+        class="modal-overlay"
+        id="modalOverlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        aria-hidden="true"
+    >
+
+        <div class="modal">
+
+            <!-- CABEÇALHO -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="modalTitle">
+
+                        Editar perfil
+
+                    </h2>
+
+                    <p>Atualize suas informações</p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-button"
+                    id="closeButton"
+                    aria-label="Fechar"
+                >
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+
+            <form id="profileForm">
+
+                <!-- NOME -->
+
+                <div class="form-group">
+
+                    <label for="nome">Nome</label>
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="nome"
+                            placeholder="Digite seu nome"
+                            minlength="3"
+                            maxlength="150"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- E-MAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+
+                        E-mail institucional
+
+                    </label>
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            readonly
+                        >
+
+                    </div>
+
+                    <small class="form-help">
+
+                        O e-mail está vinculado à sua conta.
+
+                    </small>
+
+                </div>
+
+
+                <!-- MATRÍCULA -->
+
+                <div class="form-group">
+
+                    <label for="matricula">Matrícula</label>
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-id-card"></i>
+
+                        <input
+                            type="text"
+                            id="matricula"
+                            readonly
+                        >
+
+                    </div>
+
+                    <small class="form-help">
+
+                        A matrícula não pode ser alterada diretamente.
+
+                    </small>
+
+                </div>
+
+
+                <!-- CURSO -->
+
+                <div class="form-group">
+
+                    <label for="curso">Curso</label>
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        <input
+                            type="text"
+                            id="curso"
+                            placeholder="Digite seu curso"
+                            maxlength="150"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- TURMA -->
+
+                <div class="form-group">
+
+                    <label for="turma">Turma</label>
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <input
+                            type="text"
+                            id="turma"
+                            placeholder="Digite sua turma"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAGENS -->
+
+                <div
+                    id="mensagemModal"
+                    class="mensagem-modal"
+                    role="status"
+                    hidden
+                ></div>
+
+
+                <!-- BOTÕES -->
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-button"
+                        id="cancelButton"
+                    >
+
+                        Cancelar
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="save-button"
+                        id="saveButton"
+                    >
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Salvar alterações
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         SUPABASE E AUTENTICAÇÃO
+    ======================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../login/supabase.js"></script>
+
+    <script src="../login/auth.js"></script>
+
+
+    <!-- SISTEMA DE NOTIFICAÇÕES -->
+
+    <script src="../notificacoes/notificacoes.js"></script>
+
+
+    <!-- JAVASCRIPT DO PERFIL -->
+
+    <script src="perfilIntermediador.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>IFMat - Login</title>
+
+    <!-- FONT AWESOME 6.5.2 -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="login.css">
+
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <!-- LOGO -->
+
+            <div class="logo-area">
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <h1>IFMat</h1>
+
+                <p>
+
+                    Sistema de gerenciamento de atividades
+
+                </p>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+
+            <form id="loginForm">
+
+                <!-- E-MAIL -->
+
+                <div class="input-group">
+
+                    <label for="email">
+
+                        E-mail institucional
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="seuemail@escolar.ifrn.edu.br"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- SENHA -->
+
+                <div class="input-group">
+
+                    <label for="senha">
+
+                        Senha
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            class="password-input"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required
+                        >
+
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="senha"
+                            aria-label="Mostrar senha"
+                        >
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECUPERAÇÃO DE SENHA -->
+
+                <div class="forgot-password">
+
+                    <a href="recuperarSenha.html">
+
+                        Esqueci minha senha
+
+                    </a>
+
+                </div>
+
+
+                <!-- MENSAGEM -->
+
+                <div
+                    id="mensagem"
+                    class="mensagem"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- BOTÃO ENTRAR -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="loginButton"
+                >
+
+                    <span>Entrar</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- CADASTRO -->
+
+            <div class="cadastro-link">
+
+                Não possui uma conta?
+
+                <a href="cadastro.html">
+
+                    Cadastre-se
+
+                </a>
+
+            </div>
+
+
+            <!-- INFORMAÇÃO -->
+
+            <div class="login-info">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <p>
+
+                    O acesso ao IFMat é realizado mediante
+                    autenticação com e-mail institucional
+                    previamente confirmado.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BIBLIOTECA SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- CONEXÃO COM O SUPABASE -->
+
+    <script src="supabase.js"></script>
+
+
+    <!-- JAVASCRIPT DO LOGIN -->
+
+    <script src="login.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Intermediador - IFMat</title>
+
+    <!-- CSS DO INTERMEDIADOR -->
+
+    <link rel="stylesheet" href="intermediador.css">
+
+
+    <!-- CSS DAS NOTIFICAÇÕES -->
+
+    <link
+        rel="stylesheet"
+        href="../notificacoes/notificacoes.css"
+    >
+
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+<body hidden>
+
+    <div class="dashboard">
+
+        <!-- ======================================
+             SIDEBAR
+        ======================================= -->
+
+        <aside class="sidebar">
+
+            <!-- LOGO -->
+
+            <div class="logo-area">
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <div class="logo-text">
+
+                    <h2>IFMat</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- MENU -->
+
+            <nav class="menu">
+
+                <a
+                    href="intermediador.html"
+                    class="menu-item active"
+                >
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Início</span>
+
+                </a>
+
+
+                <a
+                    href="cadastrar-atividade.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    <span>Cadastrar atividade</span>
+
+                </a>
+
+
+                <a
+                    href="respondidosIntermediador.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-check-double"></i>
+
+                    <span>Respondidos</span>
+
+                </a>
+
+
+                <a
+                    href="perfilIntermediador.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span>Meu perfil</span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- SAIR -->
+
+            <div class="sidebar-bottom">
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>Sair</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ======================================
+             CONTEÚDO PRINCIPAL
+        ======================================= -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-title">
+
+                    <h1>Início</h1>
+
+                    <p>Área do aluno intermediador</p>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <!-- DATA -->
+
+                    <div class="topbar-date">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <span id="currentDate">
+
+                            Carregando data...
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- NOTIFICAÇÕES -->
+
+                    <button
+                        type="button"
+                        id="notificationButton"
+                        class="notification-button"
+                        title="Notificações"
+                        aria-label="Notificações"
+                        aria-expanded="false"
+                        aria-controls="ifmatNotificationsPanel"
+                    >
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span
+                            id="notificationDot"
+                            class="notification-dot"
+                            hidden
+                        ></span>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ==================================
+                 BOAS-VINDAS
+            =================================== -->
+
+            <section class="welcome-section">
+
+                <div class="welcome-content">
+
+                    <div>
+
+                        <span class="welcome-label">
+
+                            ALUNO INTERMEDIADOR
+
+                        </span>
+
+
+                        <h2>
+
+                            Olá, <span id="studentName"></span>!
+
+                        </h2>
+
+
+                        <p>
+
+                            Acompanhe suas próprias atividades,
+                            responda às atividades atribuídas a você
+                            e encaminhe dúvidas ao professor.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="welcome-icon">
+
+                        <i class="fa-solid fa-people-arrows"></i>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 ESTATÍSTICAS
+            =================================== -->
+
+            <section class="statistics">
+
+                <!-- TOTAL -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+
+                        <i class="fa-solid fa-file-lines"></i>
+
+                    </div>
+
+
+                    <div class="stat-info">
+
+                        <span>Atividades</span>
+
+                        <strong id="totalActivities">-</strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PENDENTES -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                    </div>
+
+
+                    <div class="stat-info">
+
+                        <span>Pendentes</span>
+
+                        <strong id="pendingActivities">-</strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESPONDIDAS -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+
+                        <i class="fa-solid fa-check-double"></i>
+
+                    </div>
+
+
+                    <div class="stat-info">
+
+                        <span>Respondidas</span>
+
+                        <strong id="answeredActivities">-</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 ATIVIDADES
+            =================================== -->
+
+            <section class="content-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Atividades</h2>
+
+                        <p>
+
+                            Acompanhe suas atividades e
+                            as atividades recebidas.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================
+                     FILTROS E PESQUISA
+                =================================== -->
+
+                <div class="activity-controls">
+
+                    <div class="activity-filters">
+
+                        <button
+                            type="button"
+                            class="filter-button active"
+                            data-filter="todas"
+                            aria-pressed="true"
+                            disabled
+                        >
+
+                            Todas
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="filter-button"
+                            data-filter="proprias"
+                            aria-pressed="false"
+                            disabled
+                        >
+
+                            Minhas atividades
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="filter-button"
+                            data-filter="recebidas"
+                            aria-pressed="false"
+                            disabled
+                        >
+
+                            Recebidas
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="filter-button"
+                            data-filter="encaminhadas"
+                            aria-pressed="false"
+                            disabled
+                        >
+
+                            Encaminhadas
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="search-container">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="campoBusca"
+                            placeholder="Pesquisar atividade..."
+                            aria-label="Pesquisar atividade"
+                            disabled
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- LISTA -->
+
+                <div
+                    id="activitiesList"
+                    class="activities-list"
+                    aria-live="polite"
+                >
+
+                    <div class="empty-state">
+
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+
+                        <h3>Carregando atividades...</h3>
+
+                        <p>
+
+                            Consultando as atividades registradas.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ==========================================
+         SUPABASE
+    =========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- CONEXÃO -->
+
+    <script src="../login/supabase.js"></script>
+
+
+    <!-- AUTENTICAÇÃO -->
+
+    <script src="../login/auth.js"></script>
+
+
+    <!-- SISTEMA DE NOTIFICAÇÕES -->
+
+    <script src="../notificacoes/notificacoes.js"></script>
+
+
+    <!-- JAVASCRIPT DO INTERMEDIADOR -->
+
+    <script src="intermediador.js"></script>
+
+</body>
+
+</html>

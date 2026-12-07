@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>IFMat - Cadastrar atividade</title>
+
+    <link
+        rel="stylesheet"
+        href="cadastrar-atividade.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+<body hidden>
+
+    <div class="dashboard">
+
+        <!-- ==========================================
+             MENU LATERAL
+        =========================================== -->
+
+        <aside class="sidebar">
+
+            <!-- LOGO -->
+
+            <div class="logo-area">
+
+                <div class="logo">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                    <span>IFMat</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- MENU -->
+
+            <nav class="menu">
+
+                <a href="intermediador.html" class="menu-item">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Início</span>
+
+                </a>
+
+
+                <a
+                    href="cadastrar-atividade.html"
+                    class="menu-item active"
+                >
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    <span>Cadastrar atividade</span>
+
+                </a>
+
+
+                <a
+                    href="respondidosIntermediador.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-check-double"></i>
+
+                    <span>Respondidos</span>
+
+                </a>
+
+
+                <a
+                    href="perfilIntermediador.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span>Meu perfil</span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- SAIR -->
+
+            <div class="sidebar-bottom">
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>Sair</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ==========================================
+             CONTEÚDO PRINCIPAL
+        =========================================== -->
+
+        <main class="main-content">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="topbar-title">
+
+                    <h1>Cadastrar atividade</h1>
+
+                    <p>Registre uma nova atividade</p>
+
+                </div>
+
+
+                <div class="topbar-date">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span id="currentDate">
+
+                        Carregando data...
+
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- ======================================
+                 FORMULÁRIO
+            ======================================= -->
+
+            <section class="form-section">
+
+                <div class="form-card">
+
+                    <!-- CABEÇALHO -->
+
+                    <div class="form-header">
+
+                        <div class="form-icon">
+
+                            <i class="fa-solid fa-file-circle-plus"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h2>Nova atividade</h2>
+
+                            <p>Preencha as informações abaixo.</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="atividadeForm">
+
+                        <!-- TÍTULO -->
+
+                        <div class="form-group">
+
+                            <label for="titulo">
+
+                                Título da atividade
+
+                            </label>
+
+
+                            <div class="input-container">
+
+                                <i class="fa-solid fa-heading"></i>
+
+                                <input
+                                    type="text"
+                                    id="titulo"
+                                    placeholder="Digite o título"
+                                    maxlength="150"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DESCRIÇÃO -->
+
+                        <div class="form-group">
+
+                            <label for="descricao">
+
+                                Descrição
+
+                            </label>
+
+
+                            <div class="textarea-container">
+
+                                <i class="fa-solid fa-align-left"></i>
+
+                                <textarea
+                                    id="descricao"
+                                    placeholder="Digite a descrição da atividade"
+                                    maxlength="10000"
+                                    required
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ALUNO E DESTINATÁRIO -->
+
+                        <div class="form-grid">
+
+                            <!-- ALUNO -->
+
+                            <div class="form-group">
+
+                                <label for="aluno">
+
+                                    Aluno
+
+                                </label>
+
+
+                                <div class="input-container">
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                    <input
+                                        type="text"
+                                        id="aluno"
+                                        placeholder="Carregando aluno..."
+                                        readonly
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- DESTINATÁRIO -->
+
+                            <div class="form-group">
+
+                                <label for="destinatario">
+
+                                    Destinatário
+
+                                </label>
+
+
+                                <div class="input-container">
+
+                                    <i class="fa-solid fa-user-tie"></i>
+
+                                    <select
+                                        id="destinatario"
+                                        required
+                                        disabled
+                                    >
+
+                                        <option value="">
+
+                                            Selecione o destinatário
+
+                                        </option>
+
+                                        <option value="professor">
+
+                                            Professor
+
+                                        </option>
+
+                                        <option value="intermediador">
+
+                                            Intermediador
+
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- RESPONSÁVEL E DATA -->
+
+                        <div class="form-grid">
+
+                            <!-- RESPONSÁVEL -->
+
+                            <div class="form-group">
+
+                                <label for="responsavel">
+
+                                    Responsável
+
+                                </label>
+
+
+                                <div class="input-container">
+
+                                    <i class="fa-solid fa-user-check"></i>
+
+                                    <select
+                                        id="responsavel"
+                                        required
+                                        disabled
+                                    >
+
+                                        <option value="">
+
+                                            Selecione o destinatário
+
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <small
+                                    id="avisoDestinatarios"
+                                    class="form-help"
+                                    aria-live="polite"
+                                ></small>
+
+                            </div>
+
+
+                            <!-- DATA -->
+
+                            <div class="form-group">
+
+                                <label for="data">
+
+                                    Data
+
+                                </label>
+
+
+                                <div class="input-container">
+
+                                    <i class="fa-solid fa-calendar"></i>
+
+                                    <input
+                                        type="date"
+                                        id="data"
+                                        readonly
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ARQUIVO -->
+
+                        <div class="form-group">
+
+                            <label for="arquivo">
+
+                                Arquivo (opcional)
+
+                            </label>
+
+
+                            <div class="file-container">
+
+                                <input
+                                    type="file"
+                                    id="arquivo"
+                                    accept=".pdf,.docx,.jpg,.jpeg,.png,.webp"
+                                >
+
+
+                                <span id="nomeArquivo">
+
+                                    Nenhum arquivo selecionado.
+
+                                </span>
+
+
+                                <button
+                                    type="button"
+                                    id="removerArquivo"
+                                    class="remove-file-button"
+                                    title="Remover arquivo"
+                                    aria-label="Remover arquivo"
+                                    hidden
+                                >
+
+                                    <i class="fa-solid fa-xmark"></i>
+
+                                    Remover
+
+                                </button>
+
+                            </div>
+
+
+                            <small class="form-help">
+
+                                Formatos permitidos: PDF, DOCX, JPG,
+                                PNG e WEBP. Tamanho máximo: 5 MB.
+
+                            </small>
+
+                        </div>
+
+
+                        <!-- MENSAGENS DO SISTEMA -->
+
+                        <div
+                            id="mensagemFormulario"
+                            class="mensagem-formulario"
+                            role="status"
+                            hidden
+                        ></div>
+
+
+                        <!-- BOTÕES -->
+
+                        <div class="form-actions">
+
+                            <button
+                                type="button"
+                                class="cancel-button"
+                                id="cancelButton"
+                            >
+
+                                Cancelar
+
+                            </button>
+
+
+                            <button
+                                type="submit"
+                                class="save-button"
+                                id="enviarAtividadeButton"
+                                disabled
+                            >
+
+                                <i class="fa-solid fa-check"></i>
+
+                                Cadastrar atividade
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ==========================================
+         SUPABASE E AUTENTICAÇÃO
+    =========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../login/supabase.js"></script>
+
+    <script src="../login/auth.js"></script>
+
+    <script src="cadastrar-atividade.js"></script>
+
+</body>
+
+</html>

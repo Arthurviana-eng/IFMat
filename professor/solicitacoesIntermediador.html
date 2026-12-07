@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Solicitações de Intermediador - IFMat</title>
+
+    <link
+        rel="stylesheet"
+        href="solicitacoesIntermediador.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+<body hidden>
+
+    <div class="dashboard">
+
+        <!-- ======================================
+             SIDEBAR
+        ======================================= -->
+
+        <aside class="sidebar">
+
+            <div class="logo-area">
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <div class="logo-text">
+
+                    <h2>IFMat</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- MENU -->
+
+            <nav class="menu">
+
+                <a href="professor.html" class="menu-item">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Início</span>
+
+                </a>
+
+
+                <a
+                    href="respondidosProfessor.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-check-double"></i>
+
+                    <span>Respondidos</span>
+
+                </a>
+
+
+                <a
+                    href="solicitacoesIntermediador.html"
+                    class="menu-item active"
+                >
+
+                    <i class="fa-solid fa-user-group"></i>
+
+                    <span>Solicitações de Intermediador</span>
+
+                </a>
+
+
+                <a
+                    href="perfilProfessor.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span>Meu perfil</span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- SAIR -->
+
+            <div class="sidebar-bottom">
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>Sair</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ======================================
+             CONTEÚDO PRINCIPAL
+        ======================================= -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-title">
+
+                    <h1>Solicitações de Intermediador</h1>
+
+                    <p>
+
+                        Analise os pedidos dos alunos
+                        para se tornarem intermediadores.
+
+                    </p>
+
+                </div>
+
+
+                <div class="topbar-date">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span id="currentDate">
+
+                        Carregando data...
+
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- ==================================
+                 CONTEÚDO
+            =================================== -->
+
+            <section class="page-container">
+
+                <!-- INTRODUÇÃO -->
+
+                <div class="page-heading">
+
+                    <div class="heading-icon">
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h2>Gerenciar solicitações</h2>
+
+                        <p>
+
+                            Verifique as informações dos alunos
+                            antes de aprovar ou recusar os pedidos.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================
+                     INDICADORES
+                =================================== -->
+
+                <div class="stats-grid">
+
+                    <!-- PENDENTES -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon pending-icon">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>Pendentes</span>
+
+                            <strong id="totalPendentes">-</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- APROVADAS -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon approved-icon">
+
+                            <i class="fa-solid fa-check"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>Aprovadas</span>
+
+                            <strong id="totalAprovadas">-</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RECUSADAS -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon rejected-icon">
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>Recusadas</span>
+
+                            <strong id="totalRecusadas">-</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAGEM DO SISTEMA -->
+
+                <div
+                    id="mensagemSistema"
+                    class="mensagem-sistema"
+                    role="status"
+                    hidden
+                ></div>
+
+
+                <!-- ==================================
+                     LISTA DE SOLICITAÇÕES
+                =================================== -->
+
+                <div class="requests-section">
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <h2>Solicitações recebidas</h2>
+
+                            <p>
+
+                                Consulte os pedidos
+                                enviados pelos alunos.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- FILTROS -->
+
+                        <div class="filter-container">
+
+                            <label for="filterStatus">
+
+                                Filtrar:
+
+                            </label>
+
+
+                            <select id="filterStatus" disabled>
+
+                                <option value="todas">
+
+                                    Todas
+
+                                </option>
+
+                                <option value="pendente">
+
+                                    Pendentes
+
+                                </option>
+
+                                <option value="aprovada">
+
+                                    Aprovadas
+
+                                </option>
+
+                                <option value="recusada">
+
+                                    Recusadas
+
+                                </option>
+
+                            </select>
+
+
+                            <!-- ATUALIZAR -->
+
+                            <button
+                                type="button"
+                                id="atualizarSolicitacoesButton"
+                                class="refresh-button"
+                                title="Atualizar solicitações"
+                                aria-label="Atualizar solicitações"
+                                disabled
+                            >
+
+                                <i class="fa-solid fa-rotate"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LISTA -->
+
+                    <div
+                        id="requestsList"
+                        class="requests-list"
+                        aria-live="polite"
+                    >
+
+                        <div class="empty-state">
+
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+
+                            <h3>Carregando solicitações...</h3>
+
+                            <p>
+
+                                Consultando as solicitações
+                                registradas no sistema.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ======================================
+         SUPABASE E AUTENTICAÇÃO
+    ======================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../login/supabase.js"></script>
+
+    <script src="../login/auth.js"></script>
+
+    <script src="solicitacoesIntermediador.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>IFMat - Perfil</title>
+
+    <!-- CSS DO ALUNO -->
+
+    <link rel="stylesheet" href="aluno.css">
+
+
+    <!-- CSS DAS NOTIFICAÇÕES -->
+
+    <link
+        rel="stylesheet"
+        href="../notificacoes/notificacoes.css"
+    >
+
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+<body hidden>
+
+    <!-- ==========================================
+         MENU LATERAL
+    =========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            <span>IFMat</span>
+
+        </div>
+
+
+        <nav class="menu">
+
+            <!-- INÍCIO -->
+
+            <a
+                href="aluno.html"
+                class="menu-item"
+            >
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>Início</span>
+
+            </a>
+
+
+            <!-- PERFIL -->
+
+            <a
+                href="perfilAluno.html"
+                class="menu-item active"
+            >
+
+                <i class="fa-solid fa-user"></i>
+
+                <span>Perfil</span>
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ==========================================
+         CONTEÚDO PRINCIPAL
+    =========================================== -->
+
+    <main class="main">
+
+        <!-- BARRA SUPERIOR -->
+
+        <header class="topbar">
+
+            <div></div>
+
+            <div class="top-icons">
+
+                <!-- NOTIFICAÇÕES -->
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="notificationButton"
+                    aria-label="Notificações"
+                    aria-expanded="false"
+                    aria-controls="ifmatNotificationsPanel"
+                >
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span
+                        class="notification-dot"
+                        id="notificationDot"
+                        hidden
+                    ></span>
+
+                </button>
+
+
+                <!-- USUÁRIO -->
+
+                <div class="user-icon">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             PERFIL
+        ======================================= -->
+
+        <section class="content profile-page">
+
+            <div class="profile-header">
+
+                <h1>Meu Perfil</h1>
+
+                <p>Informações do aluno</p>
+
+            </div>
+
+
+            <!-- CARD DE INFORMAÇÕES -->
+
+            <section class="information-card">
+
+                <div class="card-title">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <h2>Dados do aluno</h2>
+
+                </div>
+
+
+                <div class="information-grid">
+
+                    <!-- ALUNO -->
+
+                    <div class="information-item">
+
+                        <label>Aluno</label>
+
+                        <span id="aluno"></span>
+
+                    </div>
+
+
+                    <!-- MATRÍCULA -->
+
+                    <div class="information-item">
+
+                        <label>Matrícula</label>
+
+                        <span id="matricula"></span>
+
+                    </div>
+
+
+                    <!-- CURSO -->
+
+                    <div class="information-item">
+
+                        <label>Curso</label>
+
+                        <span id="curso"></span>
+
+                    </div>
+
+
+                    <!-- E-MAIL -->
+
+                    <div class="information-item">
+
+                        <label>E-mail</label>
+
+                        <span id="email"></span>
+
+                    </div>
+
+
+                    <!-- TURMA -->
+
+                    <div class="information-item">
+
+                        <label>Turma</label>
+
+                        <span id="turma"></span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 SOLICITAÇÃO DE INTERMEDIADOR
+            =================================== -->
+
+            <section class="intermediador-card">
+
+                <div class="intermediador-info">
+
+                    <div class="intermediador-icon">
+
+                        <i class="fa-solid fa-user-group"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>
+
+                            Quero ser intermediador
+
+                        </h2>
+
+                        <p>
+
+                            Solicite acesso à área de intermediadores.
+                            Sua solicitação será analisada por um professor.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="intermediador-actions">
+
+                    <span
+                        id="statusSolicitacaoIntermediador"
+                        class="status-solicitacao"
+                        aria-live="polite"
+                    >
+
+                        Carregando solicitação...
+
+                    </span>
+
+
+                    <button
+                        type="button"
+                        id="solicitarIntermediadorButton"
+                        class="solicitar-intermediador-button"
+                        disabled
+                    >
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Solicitar acesso
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 AÇÕES DO PERFIL
+            =================================== -->
+
+            <div class="profile-actions">
+
+                <button
+                    type="button"
+                    class="editar-perfil-button"
+                    id="editarPerfilButton"
+                >
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Editar perfil
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="logout-button"
+                    id="logoutButton"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    Sair
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         MODAL DE EDIÇÃO DO PERFIL
+    =========================================== -->
+
+    <div
+        class="modal-perfil"
+        id="modalPerfil"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloModalPerfil"
+    >
+
+        <div class="modal-perfil-card">
+
+            <div class="modal-perfil-header">
+
+                <div>
+
+                    <h2 id="tituloModalPerfil">
+
+                        Editar perfil
+
+                    </h2>
+
+                    <p>
+
+                        Atualize suas informações.
+
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="fechar-modal-perfil"
+                    id="fecharModalPerfil"
+                    aria-label="Fechar"
+                >
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+
+            <form id="formEditarPerfil">
+
+                <!-- ALUNO -->
+
+                <div class="campo-perfil">
+
+                    <label for="editarAluno">
+
+                        Aluno
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editarAluno"
+                        minlength="3"
+                        maxlength="150"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- MATRÍCULA -->
+
+                <div class="campo-perfil">
+
+                    <label for="editarMatricula">
+
+                        Matrícula
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editarMatricula"
+                        readonly
+                    >
+
+                </div>
+
+
+                <!-- CURSO -->
+
+                <div class="campo-perfil">
+
+                    <label for="editarCurso">
+
+                        Curso
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editarCurso"
+                        maxlength="150"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- E-MAIL -->
+
+                <div class="campo-perfil">
+
+                    <label for="editarEmail">
+
+                        E-mail
+
+                    </label>
+
+                    <input
+                        type="email"
+                        id="editarEmail"
+                        readonly
+                    >
+
+                </div>
+
+
+                <!-- TURMA -->
+
+                <div class="campo-perfil">
+
+                    <label for="editarTurma">
+
+                        Turma
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editarTurma"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- INFORMAÇÃO -->
+
+                <p class="aviso-dados-institucionais">
+
+                    O e-mail institucional e a matrícula
+                    não podem ser alterados diretamente.
+
+                </p>
+
+
+                <!-- BOTÕES -->
+
+                <div class="acoes-perfil">
+
+                    <button
+                        type="button"
+                        class="cancelar-edicao"
+                        id="cancelarEdicao"
+                    >
+
+                        Cancelar
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="salvar-perfil"
+                        id="salvarPerfilButton"
+                    >
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Salvar alterações
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         SUPABASE
+    =========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- CONEXÃO -->
+
+    <script src="../login/supabase.js"></script>
+
+
+    <!-- AUTENTICAÇÃO -->
+
+    <script src="../login/auth.js"></script>
+
+
+    <!-- SISTEMA DE NOTIFICAÇÕES -->
+
+    <script src="../notificacoes/notificacoes.js"></script>
+
+
+    <!-- JAVASCRIPT DO PERFIL -->
+
+    <script src="perfilAluno.js"></script>
+
+</body>
+
+</html>

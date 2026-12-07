@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IFMat - Atividades respondidas</title>
+
+    <link rel="stylesheet" href="respondidosProfessor.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body hidden>
+
+    <!-- ==========================================
+         MENU LATERAL
+    =========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            <span>IFMat</span>
+
+        </div>
+
+
+        <nav class="menu">
+
+            <a href="professor.html" class="menu-item">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>Início</span>
+
+            </a>
+
+
+            <a href="respondidosProfessor.html" class="menu-item active">
+
+                <i class="fa-solid fa-check-double"></i>
+
+                <span>Respondidos</span>
+
+            </a>
+
+
+            <a href="solicitacoesIntermediador.html" class="menu-item">
+
+                <i class="fa-solid fa-user-group"></i>
+
+                <span>Solicitações de Intermediador</span>
+
+            </a>
+
+
+            <a href="perfilProfessor.html" class="menu-item">
+
+                <i class="fa-solid fa-user"></i>
+
+                <span>Meu perfil</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- SAIR -->
+
+        <button
+            class="logout-button"
+            id="logoutButton"
+            type="button"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Sair</span>
+
+        </button>
+
+    </aside>
+
+
+    <!-- ==========================================
+         CONTEÚDO PRINCIPAL
+    =========================================== -->
+
+    <main class="main-content">
+
+        <!-- TOPO -->
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <h1>Atividades respondidas</h1>
+
+                <p id="currentDate">
+
+                    Carregando data...
+
+                </p>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <a
+                    href="professor.html"
+                    class="top-button"
+                    title="Início"
+                >
+
+                    <i class="fa-solid fa-house"></i>
+
+                </a>
+
+
+                <a
+                    href="perfilProfessor.html"
+                    class="top-button"
+                    title="Meu perfil"
+                >
+
+                    <i class="fa-solid fa-user"></i>
+
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             CONTEÚDO
+        ======================================= -->
+
+        <section class="page-container">
+
+            <a
+                href="professor.html"
+                class="back-button"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Voltar para atividades
+
+            </a>
+
+
+            <!-- CABEÇALHO -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <h2>Atividades respondidas</h2>
+
+                    <p>
+
+                        Consulte as atividades que já receberam uma resposta.
+
+                    </p>
+
+                </div>
+
+
+                <!-- TOTAL -->
+
+                <div class="total-box">
+
+                    <i class="fa-solid fa-check-double"></i>
+
+                    <div>
+
+                        <strong id="totalRespondidos">0</strong>
+
+                        <span>respondidas</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 PESQUISA
+            =================================== -->
+
+            <div class="search-section">
+
+                <div class="search-container">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="campoBusca"
+                        placeholder="Pesquisar por atividade, aluno ou turma..."
+                        aria-label="Pesquisar atividades respondidas"
+                        disabled
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 LISTA DE ATIVIDADES
+            =================================== -->
+
+            <div
+                class="activities-list"
+                id="activitiesList"
+                aria-live="polite"
+            >
+
+                <div class="empty-state">
+
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                    <h3>Carregando atividades...</h3>
+
+                    <p>
+
+                        Consultando as atividades respondidas.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 PAGINAÇÃO
+            =================================== -->
+
+            <div
+                class="pagination"
+                id="pagination"
+                hidden
+            >
+
+                <button
+                    type="button"
+                    class="pagination-button"
+                    id="paginaAnterior"
+                >
+
+                    <i class="fa-solid fa-chevron-left"></i>
+
+                    Anterior
+
+                </button>
+
+
+                <span id="informacaoPagina"></span>
+
+
+                <button
+                    type="button"
+                    class="pagination-button"
+                    id="proximaPagina"
+                >
+
+                    Próxima
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         SUPABASE E AUTENTICAÇÃO
+    =========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../login/supabase.js"></script>
+
+    <script src="../login/auth.js"></script>
+
+    <script src="respondidosProfessor.js"></script>
+
+</body>
+
+</html>

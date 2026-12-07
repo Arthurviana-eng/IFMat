@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>IFMat - Aluno</title>
+
+    <!-- CSS DO ALUNO -->
+
+    <link rel="stylesheet" href="aluno.css">
+
+
+    <!-- CSS DAS NOTIFICAÇÕES -->
+
+    <link
+        rel="stylesheet"
+        href="../notificacoes/notificacoes.css"
+    >
+
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+<body hidden>
+
+    <!-- ==========================================
+         MENU LATERAL
+    =========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            <span>IFMat</span>
+
+        </div>
+
+
+        <nav class="menu">
+
+            <!-- INÍCIO -->
+
+            <a
+                href="aluno.html"
+                class="menu-item active"
+            >
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>Início</span>
+
+            </a>
+
+
+            <!-- PERFIL -->
+
+            <a
+                href="perfilAluno.html"
+                class="menu-item"
+            >
+
+                <i class="fa-solid fa-user"></i>
+
+                <span>Perfil</span>
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ==========================================
+         CONTEÚDO PRINCIPAL
+    =========================================== -->
+
+    <main class="main">
+
+        <!-- BARRA SUPERIOR -->
+
+        <header class="topbar">
+
+            <div></div>
+
+            <div class="top-icons">
+
+                <!-- NOTIFICAÇÕES -->
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="notificationButton"
+                    aria-label="Notificações"
+                    aria-expanded="false"
+                    aria-controls="ifmatNotificationsPanel"
+                >
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span
+                        class="notification-dot"
+                        id="notificationDot"
+                        hidden
+                    ></span>
+
+                </button>
+
+
+                <!-- USUÁRIO -->
+
+                <div class="user-icon">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTEÚDO -->
+
+        <section class="content">
+
+            <!-- SAUDAÇÃO -->
+
+            <div class="welcome">
+
+                <div class="welcome-user">
+
+                    <div class="avatar">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h1 id="nomeAluno">Olá!</h1>
+
+                        <p>
+
+                            Continue firme nos seus estudos.
+                            Você consegue!
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DATA -->
+
+                <div class="date-card">
+
+                    <i class="fa-regular fa-calendar-days"></i>
+
+                    <div>
+
+                        <strong>Hoje</strong>
+
+                        <span id="currentDate"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 ÁREA DE ATIVIDADES
+            =================================== -->
+
+            <section class="activity-section">
+
+                <div class="section-header">
+
+                    <div class="section-title">
+
+                        <i class="fa-regular fa-clipboard"></i>
+
+                        <h2>Atividades</h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LISTA DE ATIVIDADES -->
+
+                <div
+                    class="activity-list"
+                    id="activityList"
+                    aria-live="polite"
+                >
+
+                    <div class="empty-activities">
+
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+
+                        <span>
+
+                            Carregando atividades...
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REGISTRAR ATIVIDADE -->
+
+                <div class="register-box">
+
+                    <div class="register-content">
+
+                        <div class="register-icon">
+
+                            <i class="fa-solid fa-file-circle-plus"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Registrar Atividade</h3>
+
+                            <p>
+
+                                Adicione uma atividade para
+                                acompanhar seu progresso.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOTÃO -->
+
+                    <a
+                        href="cadastrar-atividade.html"
+                        class="register-button"
+                    >
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Registrar Atividade
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         BIBLIOTECA SUPABASE
+    =========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- CONEXÃO COM O SUPABASE -->
+
+    <script src="../login/supabase.js"></script>
+
+
+    <!-- PROTEÇÃO DA PÁGINA -->
+
+    <script src="../login/auth.js"></script>
+
+
+    <!-- SISTEMA DE NOTIFICAÇÕES -->
+
+    <script src="../notificacoes/notificacoes.js"></script>
+
+
+    <!-- JAVASCRIPT DO ALUNO -->
+
+    <script src="aluno.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IFMat - Cadastro</title>
+
+    <!-- FONT AWESOME -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="cadastro.css">
+
+</head>
+
+<body>
+
+    <main class="cadastro-container">
+
+        <section class="cadastro-card">
+
+            <!-- LOGO -->
+
+            <div class="logo-area">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <h1>IFMat</h1>
+
+                <p>Crie sua conta na plataforma</p>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+
+            <form id="cadastroForm">
+
+                <!-- TIPO DE USUÁRIO -->
+
+                <div class="perfil-group">
+
+                    <label for="tipoUsuario">
+                        Tipo de usuário
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-user-tag"></i>
+
+                        <select
+                            id="tipoUsuario"
+                            name="tipoUsuario"
+                            required
+                        >
+
+                            <option value="aluno">
+                                Aluno
+                            </option>
+
+                            <option value="professor">
+                                Professor
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NOME -->
+
+                <div class="input-group">
+
+                    <label for="nome">
+                        Nome completo
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            placeholder="Digite seu nome completo"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- E-MAIL -->
+
+                <div class="input-group">
+
+                    <label for="email">
+                        E-mail institucional
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="seuemail@escolar.ifrn.edu.br"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                    <small class="campo-info">
+                        Utilize seu e-mail institucional do IFRN.
+                    </small>
+
+                </div>
+
+
+                <!-- CAMPOS DO ALUNO -->
+
+                <div id="camposAluno">
+
+                    <!-- MATRÍCULA -->
+
+                    <div class="input-group">
+
+                        <label for="matriculaAluno">
+                            Matrícula
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-id-card"></i>
+
+                            <input
+                                type="text"
+                                id="matriculaAluno"
+                                name="matriculaAluno"
+                                placeholder="Digite sua matrícula"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CURSO -->
+
+                    <div class="input-group">
+
+                        <label for="curso">
+                            Curso
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-book"></i>
+
+                            <input
+                                type="text"
+                                id="curso"
+                                name="curso"
+                                placeholder="Ex.: Informática"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TURMA -->
+
+                    <div class="input-group">
+
+                        <label for="turma">
+                            Turma
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-users"></i>
+
+                            <input
+                                type="text"
+                                id="turma"
+                                name="turma"
+                                placeholder="Ex.: 3º ano"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CAMPOS DO PROFESSOR -->
+
+                <div id="camposProfessor" hidden>
+
+                    <div class="input-group">
+
+                        <label for="disciplina">
+                            Área ou disciplina
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                            <input
+                                type="text"
+                                id="disciplina"
+                                name="disciplina"
+                                value="Matemática"
+                                readonly
+                                disabled
+                            >
+
+                        </div>
+
+                        <small class="campo-info">
+
+                            O cadastro de professores exige
+                            autorização prévia do e-mail institucional.
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SENHA -->
+
+                <div class="input-group">
+
+                    <label for="senha">
+                        Senha
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Crie uma senha"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="senha"
+                            aria-label="Mostrar senha"
+                        >
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                    <small class="campo-info">
+
+                        A senha deve ter pelo menos 8 caracteres.
+
+                    </small>
+
+                </div>
+
+
+                <!-- CONFIRMAR SENHA -->
+
+                <div class="input-group">
+
+                    <label for="confirmarSenha">
+                        Confirmar senha
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="confirmarSenha"
+                            name="confirmarSenha"
+                            placeholder="Digite a senha novamente"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirmarSenha"
+                            aria-label="Mostrar senha"
+                        >
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAGEM -->
+
+                <div
+                    id="mensagem"
+                    class="mensagem"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- BOTÃO DE CADASTRO -->
+
+                <button
+                    type="submit"
+                    class="cadastro-button"
+                    id="cadastroButton"
+                >
+
+                    <span>Criar conta</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN -->
+
+            <div class="login-link">
+
+                Já possui uma conta?
+
+                <a href="login.html">Entrar</a>
+
+            </div>
+
+
+            <!-- INFORMAÇÕES -->
+
+            <div class="cadastro-info">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <p>
+
+                    Seus dados serão utilizados para identificação
+                    e acesso às funcionalidades do IFMat.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BIBLIOTECA SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- CONEXÃO COM O SUPABASE -->
+
+    <script src="supabase.js"></script>
+
+
+    <!-- JAVASCRIPT DO CADASTRO -->
+
+    <script src="cadastro.js"></script>
+
+</body>
+
+</html>

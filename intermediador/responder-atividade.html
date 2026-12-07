@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>IFMat - Responder atividade</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="responder-atividade.css">
+
+</head>
+
+<body hidden>
+
+    <!-- BARRA LATERAL -->
+
+    <aside class="sidebar">
+
+        <div class="logo-area">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>IFMat</h2>
+            </div>
+
+        </div>
+
+        <nav class="menu">
+
+            <a href="intermediador.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+
+            <a href="cadastrar-atividade.html" class="menu-item">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                <span>Cadastrar atividade</span>
+            </a>
+
+            <a href="respondidosIntermediador.html" class="menu-item">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Respondidos</span>
+            </a>
+
+            <a href="perfilIntermediador.html" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span>Meu perfil</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <h1 id="pageTitle">
+                    Atividade
+                </h1>
+
+                <p id="pageSubtitle">
+                    Consulte as informações da atividade
+                </p>
+
+            </div>
+
+            <div class="topbar-date">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <span id="currentDate">
+                    Carregando data...
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <section class="response-section">
+
+            <a href="intermediador.html" class="back-button">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Voltar para atividades
+
+            </a>
+
+
+            <!-- CARREGAMENTO -->
+
+            <div id="loadingState" class="activity-card page-state">
+
+                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                <h2>Carregando atividade...</h2>
+
+            </div>
+
+
+            <!-- ERRO -->
+
+            <div
+                id="errorState"
+                class="activity-card page-state"
+                hidden
+            >
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                <h2>Atividade indisponível</h2>
+
+                <p id="errorText"></p>
+
+            </div>
+
+
+            <div
+                class="activity-container"
+                id="activityContainer"
+                hidden
+            >
+
+                <!-- ATIVIDADE -->
+
+                <div class="activity-card" id="activityCard">
+
+                    <div class="activity-header">
+
+                        <div class="activity-title">
+
+                            <div class="activity-icon">
+                                <i class="fa-solid fa-file-lines"></i>
+                            </div>
+
+                            <div>
+
+                                <h2 id="activityTitle"></h2>
+
+                                <p id="activityOrigin"></p>
+
+                            </div>
+
+                        </div>
+
+                        <span
+                            class="status"
+                            id="activityStatus"
+                        ></span>
+
+                    </div>
+
+
+                    <!-- INFORMAÇÕES -->
+
+                    <div class="activity-info">
+
+                        <div class="info-box">
+
+                            <span>Aluno</span>
+
+                            <strong id="activityAluno">-</strong>
+
+                        </div>
+
+                        <div class="info-box">
+
+                            <span>Responsável</span>
+
+                            <strong id="activityResponsavel">-</strong>
+
+                        </div>
+
+                        <div class="info-box">
+
+                            <span>Data</span>
+
+                            <strong id="activityData">-</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DESCRIÇÃO -->
+
+                    <div class="description-section">
+
+                        <h3>Descrição da atividade</h3>
+
+                        <div
+                            class="description"
+                            id="activityDescription"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- ARQUIVO ORIGINAL -->
+
+                    <div
+                        class="file-section"
+                        id="originalFileSection"
+                        hidden
+                    >
+
+                        <h3>Arquivo enviado pelo aluno</h3>
+
+                        <div class="file-box">
+
+                            <i class="fa-solid fa-paperclip"></i>
+
+                            <span id="activityFile"></span>
+
+                            <button
+                                type="button"
+                                id="downloadOriginalButton"
+                                class="download-button"
+                                title="Baixar arquivo"
+                                aria-label="Baixar arquivo"
+                            >
+
+                                <i class="fa-solid fa-download"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AVISO DE ENCAMINHAMENTO -->
+
+                    <div
+                        id="forwardedNotice"
+                        class="forwarded-notice"
+                        hidden
+                    >
+
+                        <i class="fa-solid fa-share"></i>
+
+                        <span>
+                            Esta atividade está sob atendimento do professor.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HISTÓRICO DE MENSAGENS -->
+
+                <div class="activity-card" id="historyCard">
+
+                    <div class="response-header">
+
+                        <i class="fa-solid fa-comments"></i>
+
+                        <div>
+
+                            <h2>Histórico de mensagens</h2>
+
+                            <p>Acompanhe a conversa da atividade</p>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="messages-list"
+                        id="messagesList"
+                        aria-live="polite"
+                    ></div>
+
+                </div>
+
+
+                <!-- MENSAGENS DO SISTEMA -->
+
+                <div
+                    id="systemMessage"
+                    class="system-message"
+                    role="status"
+                    hidden
+                ></div>
+
+
+                <!-- ÁREA DE RESPOSTA -->
+
+                <div class="response-card" id="responseCard" hidden>
+
+                    <div class="response-header">
+
+                        <i class="fa-solid fa-reply"></i>
+
+                        <div>
+
+                            <h2 id="responseHeading">
+                                Resposta
+                            </h2>
+
+                            <p id="responseSubtitle">
+                                Escreva uma resposta para o aluno
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="responseForm">
+
+                        <div class="form-group">
+
+                            <label
+                                for="respostaAtividade"
+                                id="responseLabel"
+                            >
+                                Resposta
+                            </label>
+
+                            <div class="textarea-container">
+
+                                <textarea
+                                    id="respostaAtividade"
+                                    placeholder="Digite sua resposta..."
+                                    maxlength="10000"
+                                    required
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ARQUIVO -->
+
+                        <div class="form-group">
+
+                            <label for="arquivoResposta">
+                                Anexar arquivo (opcional)
+                            </label>
+
+                            <div class="response-file-container">
+
+                                <div class="response-file-icon">
+                                    <i class="fa-solid fa-paperclip"></i>
+                                </div>
+
+                                <div class="response-file-content">
+
+                                    <input
+                                        type="file"
+                                        id="arquivoResposta"
+                                        accept=".pdf,.docx,.jpg,.jpeg,.png,.webp"
+                                    >
+
+                                    <span id="nomeArquivoResposta">
+                                        Nenhum arquivo selecionado.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <small class="form-help">
+
+                                PDF, DOCX, JPG, PNG e WEBP.
+                                Tamanho máximo: 5 MB.
+
+                            </small>
+
+                            <button
+                                type="button"
+                                class="remove-file-button"
+                                id="removeFileButton"
+                                hidden
+                            >
+
+                                <i class="fa-solid fa-trash"></i>
+
+                                Remover arquivo
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- AÇÕES -->
+
+                        <div class="form-actions">
+
+                            <button
+                                type="button"
+                                class="cancel-button"
+                                id="cancelButton"
+                            >
+                                Cancelar
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="save-button"
+                                id="sendResponseButton"
+                                disabled
+                            >
+
+                                <i class="fa-solid fa-paper-plane"></i>
+
+                                Enviar resposta
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- ENCAMINHAMENTO AO PROFESSOR -->
+
+                <div
+                    class="response-card forward-card"
+                    id="forwardCard"
+                    hidden
+                >
+
+                    <div class="response-header">
+
+                        <i class="fa-solid fa-share"></i>
+
+                        <div>
+
+                            <h2>Encaminhar ao professor</h2>
+
+                            <p>
+                                Solicite o atendimento do professor
+                                quando necessário.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="forwardForm">
+
+                        <div class="form-group">
+
+                            <label for="professorDestino">
+                                Professor destinatário
+                            </label>
+
+                            <select
+                                id="professorDestino"
+                                class="professor-select"
+                                required
+                                disabled
+                            >
+
+                                <option value="">
+                                    Selecione o professor
+                                </option>
+
+                            </select>
+
+                            <small
+                                id="professorNotice"
+                                class="form-help"
+                            ></small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="mensagemEncaminhamento">
+
+                                Observação do encaminhamento (opcional)
+
+                            </label>
+
+                            <div class="textarea-container">
+
+                                <textarea
+                                    id="mensagemEncaminhamento"
+                                    maxlength="10000"
+                                    placeholder="Explique a dúvida que precisa ser analisada pelo professor..."
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="submit"
+                                class="forward-button"
+                                id="forwardButton"
+                                disabled
+                            >
+
+                                <i class="fa-solid fa-share"></i>
+
+                                Encaminhar atividade
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SUPABASE E AUTENTICAÇÃO -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../login/supabase.js"></script>
+
+    <script src="../login/auth.js"></script>
+
+    <script src="responder-atividade.js"></script>
+
+</body>
+
+</html>

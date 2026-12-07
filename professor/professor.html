@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>IFMat - Área do Professor</title>
+
+    <!-- CSS DO PROFESSOR -->
+
+    <link rel="stylesheet" href="professor.css">
+
+
+    <!-- CSS DAS NOTIFICAÇÕES -->
+
+    <link
+        rel="stylesheet"
+        href="../notificacoes/notificacoes.css"
+    >
+
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+<body hidden>
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            <span>IFMat</span>
+
+        </div>
+
+
+        <nav class="menu">
+
+            <!-- INÍCIO -->
+
+            <a
+                href="professor.html"
+                class="menu-item active"
+            >
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>Início</span>
+
+            </a>
+
+
+            <!-- RESPONDIDOS -->
+
+            <a
+                href="respondidosProfessor.html"
+                class="menu-item"
+            >
+
+                <i class="fa-solid fa-check-double"></i>
+
+                <span>Respondidos</span>
+
+            </a>
+
+
+            <!-- SOLICITAÇÕES DE INTERMEDIADOR -->
+
+            <a
+                href="solicitacoesIntermediador.html"
+                class="menu-item"
+            >
+
+                <i class="fa-solid fa-user-group"></i>
+
+                <span>Solicitações de Intermediador</span>
+
+            </a>
+
+
+            <!-- PERFIL -->
+
+            <a
+                href="perfilProfessor.html"
+                class="menu-item"
+            >
+
+                <i class="fa-solid fa-user"></i>
+
+                <span>Meu perfil</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- SAIR -->
+
+        <button
+            type="button"
+            class="logout-button"
+            id="logoutButton"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Sair</span>
+
+        </button>
+
+    </aside>
+
+
+    <!-- =========================================
+         CONTEÚDO PRINCIPAL
+    ========================================== -->
+
+    <main class="main-content">
+
+        <!-- =====================================
+             TOPBAR
+        ====================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <h1>Área do Professor</h1>
+
+                <p id="currentDate">
+
+                    Carregando data...
+
+                </p>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <!-- NOTIFICAÇÕES -->
+
+                <button
+                    type="button"
+                    id="notificationButton"
+                    class="notification-button"
+                    title="Notificações"
+                    aria-label="Notificações"
+                    aria-expanded="false"
+                    aria-controls="ifmatNotificationsPanel"
+                >
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span
+                        class="notification-dot"
+                        id="notificationDot"
+                        hidden
+                    ></span>
+
+                </button>
+
+
+                <!-- PERFIL -->
+
+                <a
+                    href="perfilProfessor.html"
+                    class="profile-button"
+                    title="Meu perfil"
+                    aria-label="Meu perfil"
+                >
+
+                    <i class="fa-solid fa-user"></i>
+
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             BOAS-VINDAS
+        ====================================== -->
+
+        <section class="welcome-section">
+
+            <div class="welcome-text">
+
+                <h2 id="nomeProfessor">
+
+                    Bem-vindo!
+
+                </h2>
+
+                <p>
+
+                    Acompanhe as atividades enviadas
+                    pelos alunos através do IFMat.
+
+                </p>
+
+            </div>
+
+
+            <div class="welcome-icon">
+
+                <i class="fa-solid fa-chalkboard-user"></i>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RESUMO
+        ====================================== -->
+
+        <section class="summary-section">
+
+            <!-- TURMAS -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+
+                <div class="summary-info">
+
+                    <span>Turmas</span>
+
+                    <strong id="totalTurmas">-</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- ATIVIDADES -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+
+                    <i class="fa-solid fa-file-lines"></i>
+
+                </div>
+
+
+                <div class="summary-info">
+
+                    <span>Atividades</span>
+
+                    <strong id="totalAtividades">-</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- PENDENTES -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+
+                <div class="summary-info">
+
+                    <span>Pendentes</span>
+
+                    <strong id="totalPendentes">-</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESPONDIDAS -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+
+                <div class="summary-info">
+
+                    <span>Respondidas</span>
+
+                    <strong id="totalRespondidos">-</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             TURMAS
+        ====================================== -->
+
+        <section class="section-container">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Minhas turmas</h2>
+
+                    <p>
+
+                        Turmas identificadas nas atividades recebidas
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="turmas-container"
+                id="turmasContainer"
+            >
+
+                <div class="sem-turmas">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>
+
+                        Carregando turmas...
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ATIVIDADES
+        ====================================== -->
+
+        <section class="section-container activities-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Atividades recebidas</h2>
+
+                    <p>
+
+                        Acompanhe as atividades enviadas
+                        pelos alunos.
+
+                    </p>
+
+                </div>
+
+
+                <!-- PESQUISA -->
+
+                <div class="search-container">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="campoBusca"
+                        placeholder="Pesquisar atividade..."
+                        aria-label="Pesquisar atividade"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- LISTA DE ATIVIDADES -->
+
+            <div
+                id="activityList"
+                class="activity-list"
+                aria-live="polite"
+            >
+
+                <div class="empty-activities">
+
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                    <span>
+
+                        Carregando atividades...
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         SUPABASE
+    ========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- CONEXÃO -->
+
+    <script src="../login/supabase.js"></script>
+
+
+    <!-- AUTENTICAÇÃO -->
+
+    <script src="../login/auth.js"></script>
+
+
+    <!-- SISTEMA DE NOTIFICAÇÕES -->
+
+    <script src="../notificacoes/notificacoes.js"></script>
+
+
+    <!-- JAVASCRIPT DO PROFESSOR -->
+
+    <script src="professor.js"></script>
+
+</body>
+
+</html>

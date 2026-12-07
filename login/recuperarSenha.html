@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>IFMat - Recuperar senha</title>
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="recuperarSenha.css">
+
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <!-- LOGO -->
+
+            <div class="logo-area">
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <h1>IFMat</h1>
+
+                <p>Sistema de gerenciamento de atividades</p>
+
+            </div>
+
+
+            <!-- CABEÇALHO -->
+
+            <div class="recovery-header">
+
+                <h2>Recuperar senha</h2>
+
+                <p>
+                    Informe seu e-mail institucional para
+                    receber um link de recuperação de senha.
+                </p>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+
+            <form id="recuperarSenhaForm">
+
+                <div class="input-group">
+
+                    <label for="email">
+
+                        E-mail institucional
+
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="seuemail@escolar.ifrn.edu.br"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAGEM -->
+
+                <div
+                    id="mensagem"
+                    class="mensagem"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- BOTÃO -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="enviarButton"
+                >
+
+                    <span>Enviar link de recuperação</span>
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- VOLTAR -->
+
+            <div class="voltar-link">
+
+                <a href="login.html">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Voltar ao login
+
+                </a>
+
+            </div>
+
+
+            <!-- INFORMAÇÃO -->
+
+            <div class="login-info">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <p>
+                    Por segurança, a recuperação de senha
+                    é realizada através do e-mail institucional
+                    associado à sua conta.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BIBLIOTECA SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- CONEXÃO -->
+
+    <script src="supabase.js"></script>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="recuperarSenha.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Meu Perfil - IFMat</title>
+
+    <!-- CSS DO PROFESSOR -->
+
+    <link rel="stylesheet" href="perfilProfessor.css">
+
+
+    <!-- CSS DAS NOTIFICAÇÕES -->
+
+    <link
+        rel="stylesheet"
+        href="../notificacoes/notificacoes.css"
+    >
+
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+<body hidden>
+
+    <div class="dashboard">
+
+        <!-- ======================================
+             SIDEBAR
+        ======================================= -->
+
+        <aside class="sidebar">
+
+            <!-- LOGO -->
+
+            <div class="logo-area">
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <div class="logo-text">
+
+                    <h2>IFMat</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- MENU -->
+
+            <nav class="menu">
+
+                <a
+                    href="professor.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Início</span>
+
+                </a>
+
+
+                <a
+                    href="respondidosProfessor.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-check-double"></i>
+
+                    <span>Respondidos</span>
+
+                </a>
+
+
+                <a
+                    href="solicitacoesIntermediador.html"
+                    class="menu-item"
+                >
+
+                    <i class="fa-solid fa-user-group"></i>
+
+                    <span>Solicitações de Intermediador</span>
+
+                </a>
+
+
+                <a
+                    href="perfilProfessor.html"
+                    class="menu-item active"
+                >
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span>Meu perfil</span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- SAIR -->
+
+            <div class="sidebar-bottom">
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>Sair</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ======================================
+             CONTEÚDO PRINCIPAL
+        ======================================= -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-title">
+
+                    <h1>Meu perfil</h1>
+
+                    <p>Visualize suas informações</p>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <!-- DATA -->
+
+                    <div class="topbar-date">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <span id="currentDate">
+
+                            Carregando data...
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- NOTIFICAÇÕES -->
+
+                    <button
+                        type="button"
+                        id="notificationButton"
+                        class="notification-button"
+                        title="Notificações"
+                        aria-label="Notificações"
+                        aria-expanded="false"
+                        aria-controls="ifmatNotificationsPanel"
+                    >
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span
+                            id="notificationDot"
+                            class="notification-dot"
+                            hidden
+                        ></span>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ==================================
+                 PERFIL
+            =================================== -->
+
+            <section class="profile-container">
+
+                <div class="profile-card">
+
+                    <!-- CABEÇALHO DO PERFIL -->
+
+                    <div class="profile-header">
+
+                        <div class="profile-avatar">
+
+                            <i class="fa-solid fa-user"></i>
+
+                        </div>
+
+
+                        <div class="profile-header-info">
+
+                            <h2 id="profileName"></h2>
+
+                            <p>
+
+                                <i class="fa-solid fa-chalkboard-user"></i>
+
+                                Professor
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ==================================
+                         INFORMAÇÕES PESSOAIS
+                    =================================== -->
+
+                    <div class="profile-section">
+
+                        <div class="section-title">
+
+                            <i class="fa-solid fa-id-card"></i>
+
+                            <h3>Informações pessoais</h3>
+
+                        </div>
+
+
+                        <div class="profile-grid">
+
+                            <!-- NOME -->
+
+                            <div class="info-group">
+
+                                <label>Nome completo</label>
+
+                                <div class="info-field">
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                    <span id="profileFullName"></span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- E-MAIL -->
+
+                            <div class="info-group">
+
+                                <label>E-mail institucional</label>
+
+                                <div class="info-field">
+
+                                    <i class="fa-solid fa-envelope"></i>
+
+                                    <span id="profileEmail"></span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TIPO DE USUÁRIO -->
+
+                            <div class="info-group">
+
+                                <label>Tipo de usuário</label>
+
+                                <div class="info-field">
+
+                                    <i class="fa-solid fa-id-badge"></i>
+
+                                    <span id="profileRole"></span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- DISCIPLINA -->
+
+                            <div class="info-group">
+
+                                <label>Disciplina</label>
+
+                                <div class="info-field">
+
+                                    <i class="fa-solid fa-book"></i>
+
+                                    <span id="profileSubject"></span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ==================================
+                         AUTORIZAÇÃO
+                    =================================== -->
+
+                    <div class="authorization-section">
+
+                        <div class="authorization-card">
+
+                            <div class="authorization-icon">
+
+                                <i class="fa-solid fa-shield-halved"></i>
+
+                            </div>
+
+
+                            <div class="authorization-info">
+
+                                <h3>Professor autorizado</h3>
+
+                                <p>
+
+                                    Sua conta possui autorização
+                                    para acessar a área do professor
+                                    no IFMat.
+
+                                </p>
+
+                            </div>
+
+
+                            <span class="authorization-status">
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                                Autorizado
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AÇÕES -->
+
+                    <div class="profile-actions">
+
+                        <button
+                            type="button"
+                            id="editProfileButton"
+                            class="button primary"
+                        >
+
+                            <i class="fa-solid fa-id-card"></i>
+
+                            Informações do cadastro
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ======================================
+         MODAL DE INFORMAÇÕES
+    ======================================= -->
+
+    <div
+        id="editProfileModal"
+        class="modal-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalProfileTitle"
+        aria-hidden="true"
+    >
+
+        <div class="edit-modal">
+
+            <!-- CABEÇALHO -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="modalProfileTitle">
+
+                        Informações do cadastro
+
+                    </h2>
+
+                    <p>
+
+                        Consulte seus dados institucionais.
+
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeModalButton"
+                    class="close-modal"
+                    aria-label="Fechar"
+                >
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- INFORMAÇÕES -->
+
+            <div class="modal-body">
+
+                <!-- NOME -->
+
+                <div class="form-group">
+
+                    <label for="editName">
+
+                        Nome completo
+
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="editName"
+                            readonly
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- E-MAIL -->
+
+                <div class="form-group">
+
+                    <label for="editEmail">
+
+                        E-mail institucional
+
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="editEmail"
+                            readonly
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PERFIL -->
+
+                <div class="form-group">
+
+                    <label for="editRole">
+
+                        Tipo de usuário
+
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-id-badge"></i>
+
+                        <input
+                            type="text"
+                            id="editRole"
+                            readonly
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- DISCIPLINA -->
+
+                <div class="form-group">
+
+                    <label for="editSubject">
+
+                        Disciplina
+
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-book"></i>
+
+                        <input
+                            type="text"
+                            id="editSubject"
+                            readonly
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- AVISO -->
+
+                <div class="institutional-notice">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <p>
+
+                        As informações institucionais são definidas
+                        no cadastro do professor autorizado.
+
+                        Caso seja necessário corrigir alguma informação,
+                        entre em contato com o responsável pelo sistema.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTÕES -->
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelEditButton"
+                    class="save-button"
+                >
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Fechar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         SUPABASE
+    ======================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- CONEXÃO -->
+
+    <script src="../login/supabase.js"></script>
+
+
+    <!-- AUTENTICAÇÃO -->
+
+    <script src="../login/auth.js"></script>
+
+
+    <!-- SISTEMA DE NOTIFICAÇÕES -->
+
+    <script src="../notificacoes/notificacoes.js"></script>
+
+
+    <!-- JAVASCRIPT DO PERFIL -->
+
+    <script src="perfilProfessor.js"></script>
+
+</body>
+
+</html>

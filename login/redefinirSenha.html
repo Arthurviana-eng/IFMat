@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>IFMat - Redefinir senha</title>
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="redefinirSenha.css">
+
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <!-- LOGO -->
+
+            <div class="logo-area">
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <h1>IFMat</h1>
+
+                <p>Sistema de gerenciamento de atividades</p>
+
+            </div>
+
+
+            <!-- CABEÇALHO -->
+
+            <div class="recovery-header">
+
+                <h2>Redefinir senha</h2>
+
+                <p>
+                    Cadastre uma nova senha para acessar
+                    sua conta no IFMat.
+                </p>
+
+            </div>
+
+
+            <!-- VERIFICAÇÃO DO LINK -->
+
+            <div
+                class="verification-state"
+                id="verificationState"
+                role="status"
+            >
+
+                <i
+                    class="fa-solid fa-spinner fa-spin"
+                    id="verificationIcon"
+                ></i>
+
+                <h3 id="verificationTitle">
+
+                    Verificando link...
+
+                </h3>
+
+                <p id="verificationDescription">
+
+                    Validando sua solicitação de recuperação.
+
+                </p>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+
+            <form id="redefinirSenhaForm" hidden>
+
+                <!-- NOVA SENHA -->
+
+                <div class="input-group">
+
+                    <label for="novaSenha">
+
+                        Nova senha
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="novaSenha"
+                            name="novaSenha"
+                            class="password-input"
+                            placeholder="Digite sua nova senha"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="novaSenha"
+                            aria-label="Mostrar senha"
+                        >
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRMAR SENHA -->
+
+                <div class="input-group">
+
+                    <label for="confirmarSenha">
+
+                        Confirmar nova senha
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="confirmarSenha"
+                            name="confirmarSenha"
+                            class="password-input"
+                            placeholder="Confirme sua nova senha"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirmarSenha"
+                            aria-label="Mostrar senha"
+                        >
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REQUISITOS -->
+
+                <div class="password-requirements">
+
+                    <h3>Requisitos da senha</h3>
+
+                    <div
+                        class="requirement"
+                        id="requisitoTamanho"
+                    >
+
+                        <i class="fa-regular fa-circle"></i>
+
+                        <span>Mínimo de 8 caracteres</span>
+
+                    </div>
+
+
+                    <div
+                        class="requirement"
+                        id="requisitoConfirmacao"
+                    >
+
+                        <i class="fa-regular fa-circle"></i>
+
+                        <span>As duas senhas devem ser iguais</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAGEM -->
+
+                <div
+                    id="mensagem"
+                    class="mensagem"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- BOTÃO SALVAR -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="salvarSenhaButton"
+                    disabled
+                >
+
+                    <span>Redefinir senha</span>
+
+                    <i class="fa-solid fa-check"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- SOLICITAR NOVO LINK -->
+
+            <div id="novoLinkContainer" hidden>
+
+                <a
+                    href="recuperarSenha.html"
+                    class="login-button"
+                >
+
+                    <span>Solicitar novo link</span>
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- VOLTAR AO LOGIN -->
+
+            <div class="voltar-link">
+
+                <a
+                    href="login.html"
+                    id="voltarLogin"
+                >
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Voltar ao login
+
+                </a>
+
+            </div>
+
+
+            <!-- INFORMAÇÃO -->
+
+            <div class="login-info">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <p>
+                    Escolha uma senha segura e exclusiva.
+                    Nunca compartilhe sua senha ou seu
+                    link de recuperação com outras pessoas.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BIBLIOTECA SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- CONEXÃO COM SUPABASE -->
+
+    <script src="supabase.js"></script>
+
+
+    <!-- JAVASCRIPT DA REDEFINIÇÃO -->
+
+    <script src="redefinirSenha.js"></script>
+
+</body>
+
+</html>

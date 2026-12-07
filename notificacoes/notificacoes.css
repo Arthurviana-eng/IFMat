@@ -1,0 +1,473 @@
+/* ==========================================
+   IFMat - SISTEMA DE NOTIFICAÇÕES
+========================================== */
+
+.ifmat-notification-button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: transparent;
+    color: #153b71;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.ifmat-notification-button:hover {
+    background: #eaf5ff;
+
+    color: #1684ee;
+}
+
+
+/* ==========================================
+   CONTADOR DE NOTIFICAÇÕES
+========================================== */
+
+.ifmat-notification-dot {
+    position: absolute;
+
+    top: -3px;
+    right: -6px;
+
+    width: auto;
+    height: auto;
+
+    min-width: 19px;
+    min-height: 19px;
+
+    padding: 3px 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e5484d;
+    color: #ffffff;
+
+    border: 2px solid #ffffff;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+
+/* ==========================================
+   PAINEL
+========================================== */
+
+.ifmat-notifications-panel {
+    position: fixed;
+
+    top: 90px;
+    right: 36px;
+
+    width: 390px;
+    max-width: calc(100vw - 24px);
+
+    max-height: 580px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border: 1px solid #d7e5f3;
+    border-radius: 13px;
+
+    box-shadow:
+        0 12px 40px rgba(16, 40, 65, 0.16);
+
+    overflow: hidden;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    z-index: 10000;
+}
+
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.ifmat-notifications-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    border-bottom: 1px solid #e3ebf3;
+}
+
+.ifmat-notifications-header h3 {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin: 0 0 7px;
+
+    color: #09224b;
+
+    font-size: 18px;
+}
+
+.ifmat-notifications-header h3 i {
+    color: #1684ee;
+}
+
+.ifmat-notifications-header p {
+    margin: 0;
+
+    color: #5977a3;
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   BOTÃO FECHAR
+========================================== */
+
+.ifmat-notifications-close {
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #f2f8fd;
+    color: #5977a3;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+.ifmat-notifications-close:hover {
+    background: #e3edf7;
+}
+
+
+/* ==========================================
+   MARCAR TODAS COMO LIDAS
+========================================== */
+
+.ifmat-notifications-actions {
+    padding: 12px 20px;
+
+    border-bottom: 1px solid #edf2f7;
+}
+
+#ifmatMarkAllRead {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+    color: #1769e0;
+
+    font-family: inherit;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+#ifmatMarkAllRead:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   LISTA DE NOTIFICAÇÕES
+========================================== */
+
+.ifmat-notifications-list {
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+
+/* ==========================================
+   ITEM DA NOTIFICAÇÃO
+========================================== */
+
+.ifmat-notification-item {
+    position: relative;
+
+    width: 100%;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 17px 20px;
+
+    border: none;
+    border-bottom: 1px solid #edf2f7;
+
+    background: #ffffff;
+
+    text-align: left;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.ifmat-notification-item:last-child {
+    border-bottom: none;
+}
+
+.ifmat-notification-item.nao-lida {
+    background: #f0f7ff;
+}
+
+.ifmat-notification-item:hover {
+    background: #e8f4ff;
+}
+
+
+/* ==========================================
+   ÍCONE DA NOTIFICAÇÃO
+========================================== */
+
+.ifmat-notification-icon {
+    width: 39px;
+    height: 39px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e4f1ff;
+    color: #1684ee;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   CONTEÚDO DA NOTIFICAÇÃO
+========================================== */
+
+.ifmat-notification-content {
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+.ifmat-notification-content strong {
+    color: #09224b;
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+.ifmat-notification-content p {
+    margin: 0;
+
+    color: #526f8e;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.ifmat-notification-content small {
+    color: #7890aa;
+
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   INDICADOR DE NÃO LIDA
+========================================== */
+
+.ifmat-notification-unread {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    margin-top: 6px;
+
+    background: #1684ee;
+
+    border-radius: 50%;
+}
+
+
+/* ==========================================
+   ESTADO VAZIO
+========================================== */
+
+.ifmat-notifications-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 45px 20px;
+
+    text-align: center;
+}
+
+.ifmat-notifications-empty i {
+    color: #a1b6ce;
+
+    font-size: 34px;
+}
+
+.ifmat-notifications-empty strong {
+    color: #09224b;
+
+    font-size: 15px;
+}
+
+.ifmat-notifications-empty p {
+    color: #5977a3;
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   MENSAGENS DO SISTEMA
+========================================== */
+
+.ifmat-notifications-message {
+    margin: 12px 15px;
+
+    padding: 12px;
+
+    background: #fff0f0;
+    color: #c43d3d;
+
+    border: 1px solid #f5d7d7;
+    border-radius: 8px;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   RODAPÉ
+========================================== */
+
+.ifmat-notifications-footer {
+    padding: 13px 20px;
+
+    border-top: 1px solid #e3ebf3;
+
+    background: #f8fbff;
+
+    color: #7890aa;
+
+    font-size: 11px;
+
+    text-align: center;
+}
+
+
+/* ==========================================
+   ELEMENTOS OCULTOS
+========================================== */
+
+.ifmat-notifications-panel[hidden],
+.ifmat-notification-dot[hidden],
+.ifmat-notifications-message[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+.ifmat-notification-button:focus-visible,
+.ifmat-notification-item:focus-visible,
+.ifmat-notifications-close:focus-visible,
+#ifmatMarkAllRead:focus-visible {
+    outline: 2px solid #1684ee;
+
+    outline-offset: -2px;
+}
+
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 480px) {
+
+    .ifmat-notifications-panel {
+        width: calc(100vw - 24px);
+
+        right: 12px !important;
+    }
+
+    .ifmat-notifications-header {
+        padding: 16px;
+    }
+
+    .ifmat-notification-item {
+        padding: 15px;
+    }
+
+    .ifmat-notification-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+}

@@ -1,0 +1,260 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f9fd;
+    color: #102b47;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+.cadastro-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cadastro-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 38px 40px;
+    background: #ffffff;
+    border: 1px solid #d5e3f0;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(16, 43, 71, 0.08);
+}
+
+.logo-area {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo-icon {
+    margin-bottom: 10px;
+    color: #102b47;
+    font-size: 42px;
+}
+
+.logo-area h1 {
+    color: #102b47;
+    font-size: 32px;
+    margin-bottom: 7px;
+}
+
+.logo-area p {
+    color: #52749a;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.input-group,
+.perfil-group {
+    margin-bottom: 17px;
+}
+
+.input-group label,
+.perfil-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #102b47;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper > i {
+    position: absolute;
+    left: 15px;
+    color: #52749a;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+    width: 100%;
+    height: 48px;
+    padding: 0 43px 0 45px;
+    border: 1px solid #d5e3f0;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #102b47;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-wrapper input::placeholder {
+    color: #9aabba;
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus {
+    border-color: #102b47;
+    box-shadow: 0 0 0 3px rgba(16, 43, 71, 0.10);
+}
+
+.input-wrapper input:disabled {
+    background: #f0f4f8;
+    cursor: not-allowed;
+}
+
+.input-wrapper select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.perfil-group .input-wrapper::after {
+    content: "\f078";
+    position: absolute;
+    right: 15px;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: #52749a;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    border: none;
+    background: transparent;
+    color: #52749a;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.campo-info {
+    display: block;
+    margin-top: 6px;
+    color: #8095aa;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.mensagem {
+    min-height: 20px;
+    margin: 8px 0 12px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.mensagem.erro {
+    color: #c0392b;
+}
+
+.mensagem.sucesso {
+    color: #238636;
+}
+
+.cadastro-button {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 9px;
+    background: #102b47;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.cadastro-button:hover {
+    background: #0b2035;
+}
+
+.cadastro-button:active {
+    transform: scale(0.99);
+}
+
+.cadastro-button i {
+    font-size: 13px;
+}
+
+.login-link {
+    margin-top: 23px;
+    text-align: center;
+    color: #52749a;
+    font-size: 13px;
+}
+
+.login-link a {
+    color: #1684ee;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 3px;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+.cadastro-info {
+    margin-top: 23px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #f0f6fc;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.cadastro-info i {
+    margin-top: 2px;
+    color: #102b47;
+    font-size: 14px;
+}
+
+.cadastro-info p {
+    color: #52749a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 500px) {
+    .cadastro-container {
+        padding: 20px 14px;
+    }
+
+    .cadastro-card {
+        padding: 30px 23px;
+    }
+
+    .logo-area h1 {
+        font-size: 29px;
+    }
+
+    .logo-icon {
+        font-size: 38px;
+    }
+}
